@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آموزش الفبای فارسی - کلاس اول</title>
+<style>
+  /* ================= فونت ================= */
+  @font-face {
+    font-family: 'Mj_Faraz';
+    src: url('Mj_Faraz.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg-grad-1: #e0f2fe;
+    --bg-grad-2: #fce7f3;
+    --bg-grad-3: #f3e8ff;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --pink-soft: #fbcfe8;
+    --pink-deep: #f472b6;
+    --purple-soft: #e9d5ff;
+    --purple-deep: #c084fc;
+    --blue-soft: #bfdbfe;
+    --blue-deep: #60a5fa;
+    --green-soft: #bbf7d0;
+    --green-deep: #4ade80;
+    --yellow-soft: #fef08a;
+    --yellow-deep: #facc15;
+    --red-soft: #fecaca;
+    --red-deep: #f87171;
+    --text-dark: #4c1d95;
+    --text-light: #6b7280;
+    --shadow-3d: 0 4px 0 rgba(0,0,0,0.08), 0 6px 12px rgba(0,0,0,0.06);
+    --shadow-3d-hover: 0 6px 0 rgba(0,0,0,0.1), 0 8px 16px rgba(0,0,0,0.08);
+    --shadow-3d-active: 0 1px 0 rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Mj_Faraz', Tahoma, Vazirmatn, sans-serif;
+	
+	
+	
+	
+	
+    background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3));
+    background-attachment: fixed;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    color: var(--text-dark);
+    user-select: none;
+    font-weight: bold;
+  }
+
+  /* ================= هدر و ابزارها ================= */
+  .header {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 0 10px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  h1 {
+    font-size: 26px;
+    color: var(--text-dark);
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+    margin: 0;
+  }
+
+  .tools {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .tool-btn {
+    background: var(--card-bg);
+    border: 2px solid var(--purple-soft);
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-dark);
+    cursor: pointer;
+    box-shadow: var(--shadow-3d);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tool-btn:hover {
+    box-shadow: var(--shadow-3d-hover);
+    transform: translateY(-2px);
+    background: #fff;
+  }
+  .tool-btn:active {
+    box-shadow: var(--shadow-3d-active);
+    transform: translateY(2px);
+  }
+
+  .zoom-display {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-dark);
+    min-width: 50px;
+    text-align: center;
+  }
+
+  /* ================= چیدمان دو ستونی ================= */
+  .main-container {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: var(--shadow-3d);
+    border: 2px solid var(--blue-soft);
+    position: relative;
+    transition: all 0.3s;
+    overflow: hidden; /* جلوگیری از بیرون زدن */
+  }
+
+  .panel.active {
+    border-color: var(--green-deep);
+    background: #f0fdf4;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+    flex-shrink: 0;
+  }
+
+  .panel-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-dark);
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 6px;
+  }
+
+  .start-btn, .check-btn {
+    background: var(--green-soft);
+    border: 2px solid var(--green-deep);
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: var(--shadow-3d);
+    transition: all 0.15s;
+  }
+  .start-btn:hover { background: var(--green-deep); color: #fff; }
+  .start-btn:active { transform: translateY(2px); box-shadow: var(--shadow-3d-active); }
+  .start-btn.active {
+    background: var(--pink-deep);
+    border-color: var(--pink-deep);
+    color: #fff;
+  }
+
+  .check-btn {
+    background: var(--purple-soft);
+    border-color: var(--purple-deep);
+  }
+  .check-btn:hover { background: var(--purple-deep); color: #fff; }
+  .check-btn:active { transform: translateY(2px); box-shadow: var(--shadow-3d-active); }
+
+  /* کادرهای داخلی با ریسپانسیو */
+  .box {
+    border: 3px solid var(--blue-soft);
+    border-radius: 16px;
+    background: #fff;
+    padding: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    justify-content: center;
+    gap: 4px;
+    position: relative;
+    box-shadow: var(--shadow-3d);
+    overflow-y: auto; /* اسکرول در صورت زیاد شدن */
+    overflow-x: hidden;
+  }
+
+  .box-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(45px, 1fr));
+    gap: 4px;
+    width: 100%;
+    min-height: 50px;
+    max-height: 120px; /* محدودیت ارتفاع برای اسکرول */
+    padding: 4px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px dashed #cbd5e1;
+    overflow-y: auto;
+  }
+
+  .box-bottom {
+    border: 3px dashed var(--pink-deep);
+    background: #fffbeb;
+    min-height: 70px;
+    max-height: 100px;
+    overflow-y: auto;
+  }
+
+  .box-label {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: #fff;
+    padding: 2px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 1px solid var(--purple-soft);
+  }
+
+  /* حروف داخل کادرها */
+  .letter-tile {
+    font-size: 34px;
+    font-weight: bold;
+    color: var(--text-dark);
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    line-height: 1.1;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid transparent;
+  }
+  .letter-tile:hover { background: #fdf2f8; border-color: var(--pink-soft); }
+
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* اعراب */
+  .harakat {
+    position: absolute;
+    font-size: 22px;
+    color: #dc2626;
+    pointer-events: none;
+    font-weight: bold;
+  }
+  .harakat.fatha, .harakat.damma { top: -6px; right: 50%; transform: translateX(50%); }
+  .harakat.kasra { bottom: -6px; right: 50%; transform: translateX(50%); }
+  .harakat.tashdid { top: -10px; right: 50%; transform: translateX(50%); font-size: 18px; }
+
+  /* دکمه فاصله در کادرها */
+  .space-tile {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: 2px dashed var(--purple-soft);
+    border-radius: 6px;
+    margin: 0 4px;
+    cursor: pointer;
+    position: relative;
+  }
+  .space-tile:hover { background: #fdf2f8; border-color: var(--pink-deep); }
+
+  /* خروجی کادر پایین */
+  .output-word {
+    font-size: 44px;
+    font-weight: bold;
+    color: var(--text-dark);
+    direction: rtl;
+    text-align: center;
+    letter-spacing: 2px;
+    line-height: 1.4;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+    position: relative;
+    width: 100%;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 4px;
+  }
+
+  .output-word span.word {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: all 0.3s;
+  }
+  .output-word span.word.green {
+    background: #bbf7d0;
+    color: #166534;
+  }
+  .output-word span.word.red {
+    background: #fecaca;
+    color: #991b1b;
+  }
+
+  /* ================= جدول الفبای بزرگ ================= */
+  .alphabet-title {
+    font-size: 20px;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+    text-align: center;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+    flex-shrink: 0;
+  }
+
+  .alphabet-container {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-bottom: 8px;
+  }
+
+  .alphabet-grid {
+    width: 100%;
+    max-width: 1600px;
+    display: grid;
+    grid-template-columns: repeat(22, 1fr);
+    gap: 6px;
+    background: rgba(255,255,255,0.6);
+    border: 2px solid var(--blue-soft);
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+
+  .alpha-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    min-height: 54px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #fff;
+    border: 2px solid transparent;
+    transition: all 0.15s;
+    user-select: none;
+    box-shadow: var(--shadow-3d);
+    position: relative;
+    padding: 2px;
+  }
+  .alpha-cell:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-3d-hover);
+    z-index: 2;
+  }
+  .alpha-cell:active {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-3d-active);
+  }
+
+  /* رنگ‌بندی دسته‌بندی شده */
+  .alpha-cell.cat-blue { background: #e0f2fe; border-color: #bae6fd; }
+  .alpha-cell.cat-pink { background: #fce7f3; border-color: #fbcfe8; }
+  .alpha-cell.cat-purple { background: #f3e8ff; border-color: #e9d5ff; }
+  .alpha-cell.cat-yellow { background: #fef9c3; border-color: #fef08a; }
+  .alpha-cell.cat-green { background: #dcfce7; border-color: #bbf7d0; }
+
+  .multi-form { background: #fde68a !important; border-color: #f59e0b !important; }
+  .multi-form:hover { background: #fcd34d !important; }
+
+  .harakat-cell {
+    background: #d1fae5 !important;
+    border-color: #6ee7b7 !important;
+    font-size: 26px;
+    color: #047857;
+  }
+  .harakat-cell:hover { background: #a7f3d0 !important; }
+
+  /* افکت سبز شدن */
+  .flash-green {
+    animation: flashGreen 1s ease-out;
+  }
+  @keyframes flashGreen {
+    0% { background: #4ade80; color: #fff; transform: scale(1.1); }
+    50% { background: #86efac; color: #166534; }
+    100% { background: #fff; color: var(--text-dark); transform: scale(1); }
+  }
+
+  /* دکمه فاصله و حذف در جدول */
+  .space-cell, .backspace-cell {
+    grid-column: span 2;
+    background: #e5e7eb !important;
+    border-color: #d1d5db !important;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  .space-cell:hover, .backspace-cell:hover { background: #d1d5db !important; }
+  .backspace-cell { color: #dc2626; }
+
+  /* ================= پاپ‌آپ ================= */
+  .popup-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.3);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+  }
+  .popup-overlay.active { display: flex; }
+  .popup-content {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px 32px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    text-align: center;
+    border: 3px solid var(--purple-soft);
+    animation: popIn 0.3s ease-out;
+    min-width: 300px;
+  }
+  .popup-content p { font-size: 20px; margin-bottom: 16px; color: var(--text-dark); font-weight: bold; }
+  .popup-btns { display: flex; gap: 12px; justify-content: center; }
+  .popup-btn {
+    padding: 8px 24px;
+    border-radius: 10px;
+    border: none;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: var(--shadow-3d);
+  }
+  .popup-btn.yes { background: var(--pink-deep); color: #fff; }
+  .popup-btn.no { background: var(--blue-soft); color: var(--text-dark); }
+  .popup-btn.edit { background: var(--yellow-soft); border: 2px solid var(--yellow-deep); }
+  .popup-btn:active { transform: translateY(2px); box-shadow: var(--shadow-3d-active); }
+
+  /* ================= منوی کناری ================= */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -360px;
+    width: 360px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+    z-index: 900;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-right: 3px solid var(--pink-soft);
+    overflow-y: auto;
+  }
+  .sidebar.open { left: 0; }
+  .sidebar h3 { color: var(--text-dark); text-align: center; margin-bottom: 8px; font-size: 22px; }
+  
+  .password-area {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .password-area input {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid var(--purple-soft);
+    font-family: inherit;
+    font-size: 18px;
+    outline: none;
+    text-align: center;
+  }
+  .password-area input:focus { border-color: var(--pink-deep); }
+  .password-area button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 2px solid var(--green-deep);
+    background: var(--green-soft);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: var(--shadow-3d);
+  }
+  .password-area button:active { transform: translateY(2px); box-shadow: var(--shadow-3d-active); }
+
+  .sidebar-content { display: none; flex-direction: column; gap: 12px; }
+  .sidebar-content.unlocked { display: flex; }
+
+  .search-box {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-box input {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid var(--purple-soft);
+    font-family: inherit;
+    font-size: 18px;
+    outline: none;
+  }
+  .search-box input:focus { border-color: var(--pink-deep); }
+
+  .sidebar input[type="text"] {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid var(--purple-soft);
+    font-family: inherit;
+    font-size: 18px;
+    outline: none;
+    width: 100%;
+  }
+  .sidebar input[type="text"]:focus { border-color: var(--pink-deep); }
+
+  .sidebar-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid var(--green-deep);
+    background: var(--green-soft);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: var(--shadow-3d);
+    transition: all 0.15s;
+  }
+  .sidebar-btn:hover { background: var(--green-deep); color: #fff; }
+  .sidebar-btn:active { transform: translateY(2px); box-shadow: var(--shadow-3d-active); }
+
+  .word-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    overflow-y: auto;
+    max-height: 50vh;
+  }
+  .word-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-grad-1);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    border: 1px solid var(--blue-soft);
+  }
+  .word-item .word-actions { display: flex; gap: 4px; }
+  .word-item button {
+    background: var(--pink-deep);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 2px 8px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .word-item button.edit-btn { background: var(--blue-deep); }
+  .word-item .word-text { font-weight: bold; }
+
+  .sidebar-toggle {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 950;
+    background: var(--pink-deep);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: all 0.15s;
+  }
+  .sidebar-toggle:hover { transform: scale(1.1); }
+
+  /* ================= کانفتی ================= */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 2000;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- دکمه باز کردن منوی کناری -->
+<button class="sidebar-toggle" onclick="toggleSidebar()">📚</button>
+
+<!-- منوی کناری -->
+<div class="sidebar" id="sidebar">
+  <h3>📖 بانک کلمات</h3>
+  
+  <div class="password-area" id="passwordArea">
+    <input type="password" id="passwordInput" placeholder="رمز عبور (۴ رقم)" maxlength="4" />
+    <button onclick="checkPassword()">ورود</button>
+  </div>
+  
+  <div class="sidebar-content" id="sidebarContent">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="جستجوی کلمه..." oninput="searchWord()" />
+    </div>
+    <div id="searchResult" style="text-align:center; font-size:14px; color:#ef4444; height: 20px;"></div>
+    
+    <input type="text" id="newWordInput" placeholder="کلمه جدید..." />
+    <button class="sidebar-btn" onclick="addNewWord()">➕ افزودن به بانک</button>
+    
+    <div class="word-list" id="wordList"></div>
+    
+    <button class="sidebar-btn" style="background:var(--pink-deep); border-color:var(--pink-deep); color:#fff; margin-top:10px;" onclick="lockSidebar()">🔒 خروج از مدیریت</button>
+  </div>
+</div>
+
+<!-- هدر -->
+<div class="header">
+  <h1>🌸 آموزش الفبای فارسی</h1>
+  <div class="tools">
+    <button class="tool-btn" onclick="changeZoom(5)">➕</button>
+    <span class="zoom-display" id="zoomDisplay">100%</span>
+    <button class="tool-btn" onclick="changeZoom(-5)">➖</button>
+    <button class="tool-btn" onclick="confirmClearAll()">🗑️</button>
+  </div>
+</div>
+
+<!-- منطقه اصلی (دو ستون) -->
+<div class="main-container">
+  
+  <!-- بخش راست: کلمه‌سازی -->
+  <div class="panel" id="panelRight">
+    <div class="panel-header">
+      <span class="panel-title">📝 کلمه‌سازی</span>
+      <div class="btn-group">
+        <button class="start-btn" id="startBtnRight" onclick="toggleStart('right')">▶ شروع</button>
+        <button class="check-btn" onclick="checkWordRight()">✅ بررسی</button>
+      </div>
+    </div>
+    
+    <div class="box" style="border:none; box-shadow:none; padding:0; min-height:auto; overflow:visible;">
+      <div class="box-label" style="right:10px; top:0;">حروف جدا</div>
+      <div class="box-grid" id="topBoxRight"></div>
+    </div>
+    
+    <div class="box box-bottom">
+      <div class="box-label">کلمه متصل</div>
+      <div class="output-word" id="outputWordRight">—</div>
+    </div>
+  </div>
+
+  <!-- بخش چپ: جمله‌سازی -->
+  <div class="panel" id="panelLeft">
+    <div class="panel-header">
+      <span class="panel-title">📖 جمله‌سازی</span>
+      <div class="btn-group">
+        <button class="start-btn" id="startBtnLeft" onclick="toggleStart('left')">▶ شروع</button>
+        <button class="check-btn" onclick="checkSentenceLeft()">✅ بررسی</button>
+      </div>
+    </div>
+    
+    <div class="box" style="border:none; box-shadow:none; padding:0; min-height:auto; overflow:visible;">
+      <div class="box-label" style="right:10px; top:0;">حروف جمله</div>
+      <div class="box-grid" id="topBoxLeft"></div>
+    </div>
+    
+    <div class="box box-bottom" style="min-height: 90px; flex:1;">
+      <div class="box-label">جمله</div>
+      <div class="output-word" id="outputWordLeft" style="font-size: 36px;">—</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- جدول الفبا -->
+<div class="alphabet-title">🔤 جدول الفبای بزرگ</div>
+<div class="alphabet-container">
+  <div class="alphabet-grid" id="alphabetGrid"></div>
+</div>
+
+<!-- پاپ‌آپ -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-content">
+    <p id="popupMessage">آیا مطمئن هستید؟</p>
+    <div class="popup-btns" id="popupBtns">
+      <!-- دکمه‌ها به صورت داینامیک پر می‌شوند -->
+    </div>
+  </div>
+</div>
+
+<!-- کانفتی -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+/* ================= داده‌ها ================= */
+
+const alphabet = [
+  { d: "آ", base: "آ", form: "iso", cat: "blue" },
+  { d: "ا", base: "ا", form: "iso", cat: "blue" },
+  { d: "بـ", base: "ب", form: "init", cat: "pink", multi: true },
+  { d: "ب", base: "ب", form: "iso", cat: "pink", multi: true },
+  { d: "اَ", base: "ا", form: "iso", cat: "blue", harakat: "fatha" },
+  { d: "ـَ", type: "fatha", label: "فتحه (زبر)", isHarakat: true },
+  { d: "د", base: "د", form: "iso", cat: "yellow" },
+  { d: "مـ", base: "م", form: "init", cat: "pink", multi: true },
+  { d: "م", base: "م", form: "iso", cat: "pink", multi: true },
+  { d: "سـ", base: "س", form: "init", cat: "pink", multi: true },
+  { d: "س", base: "س", form: "iso", cat: "pink", multi: true },
+  { d: "او", base: "او", form: "iso", cat: "green" },
+  { d: "و", base: "و", form: "iso", cat: "yellow" },
+  { d: "تـ", base: "ت", form: "init", cat: "pink", multi: true },
+  { d: "ت", base: "ت", form: "iso", cat: "pink", multi: true },
+  { d: "ر", base: "ر", form: "iso", cat: "yellow" },
+  { d: "نـ", base: "ن", form: "init", cat: "pink", multi: true },
+  { d: "ن", base: "ن", form: "iso", cat: "pink", multi: true },
+  { d: "ایـ", base: "ای", form: "init", cat: "green" },
+  { d: "یـ", base: "ی", form: "init", cat: "pink", multi: true },
+  { d: "ی", base: "ی", form: "iso", cat: "pink", multi: true },
+  { d: "ای", base: "ای", form: "iso", cat: "green" },
+  { d: "ز", base: "ز", form: "iso", cat: "yellow" },
+  { d: "اِ", base: "ا", form: "iso", cat: "blue", harakat: "kasra" },
+  { d: "ـِ", type: "kasra", label: "کسره (زیر)", isHarakat: true },
+  { d: "ـه", base: "ه", form: "fin", cat: "purple", multi: true },
+  { d: "ه", base: "ه", form: "iso", cat: "purple", multi: true },
+  { d: "شـ", base: "ش", form: "init", cat: "pink", multi: true },
+  { d: "ش", base: "ش", form: "iso", cat: "pink", multi: true },
+  { d: "یـ", base: "ی", form: "init", cat: "pink", multi: true },
+  { d: "ی", base: "ی", form: "iso", cat: "pink", multi: true },
+  { d: "اُ", base: "ا", form: "iso", cat: "blue", harakat: "damma" },
+  { d: "ـُ", type: "damma", label: "ضمه (پیش)", isHarakat: true },
+  { d: "کـ", base: "ک", form: "init", cat: "pink", multi: true },
+  { d: "ک", base: "ک", form: "iso", cat: "pink", multi: true },
+  { d: "و", base: "و", form: "iso", cat: "yellow" },
+  { d: "پـ", base: "پ", form: "init", cat: "pink", multi: true },
+  { d: "پ", base: "پ", form: "iso", cat: "pink", multi: true },
+  { d: "گـ", base: "گ", form: "init", cat: "pink", multi: true },
+  { d: "گ", base: "گ", form: "iso", cat: "pink", multi: true },
+  { d: "فـ", base: "ف", form: "init", cat: "pink", multi: true },
+  { d: "ف", base: "ف", form: "iso", cat: "pink", multi: true },
+  { d: "خـ", base: "خ", form: "init", cat: "pink", multi: true },
+  { d: "خ", base: "خ", form: "iso", cat: "pink", multi: true },
+  { d: "قـ", base: "ق", form: "init", cat: "pink", multi: true },
+  { d: "ق", base: "ق", form: "iso", cat: "pink", multi: true },
+  { d: "لـ", base: "ل", form: "init", cat: "pink", multi: true },
+  { d: "ل", base: "ل", form: "iso", cat: "pink", multi: true },
+  { d: "جـ", base: "ج", form: "init", cat: "pink", multi: true },
+  { d: "ج", base: "ج", form: "iso", cat: "pink", multi: true },
+  { d: "و", base: "و", form: "iso", cat: "yellow" },
+  { d: "ـُ", type: "damma", label: "ضمه (پیش)", isHarakat: true },
+  { d: "هـ", base: "ه", form: "init", cat: "purple", multi: true },
+  { d: "ـهـ", base: "ه", form: "med", cat: "purple", multi: true },
+  { d: "ـه", base: "ه", form: "fin", cat: "purple", multi: true },
+  { d: "ه", base: "ه", form: "iso", cat: "purple", multi: true },
+  { d: "چـ", base: "چ", form: "init", cat: "pink", multi: true },
+  { d: "چ", base: "چ", form: "iso", cat: "pink", multi: true },
+  { d: "ژ", base: "ژ", form: "iso", cat: "yellow" },
+  { d: "خوا", base: "خوا", form: "iso", cat: "green" },
+  { d: "ّ", type: "tashdid", label: "تشدید", isHarakat: true },
+  { d: "صـ", base: "ص", form: "init", cat: "pink", multi: true },
+  { d: "ص", base: "ص", form: "iso", cat: "pink", multi: true },
+  { d: "ذ", base: "ذ", form: "iso", cat: "yellow" },
+  { d: "عـ", base: "ع", form: "init", cat: "pink", multi: true },
+  { d: "ـعـ", base: "ع", form: "med", cat: "pink", multi: true },
+  { d: "ـع", base: "ع", form: "fin", cat: "pink", multi: true },
+  { d: "ع", base: "ع", form: "iso", cat: "pink", multi: true },
+  { d: "ثـ", base: "ث", form: "init", cat: "pink", multi: true },
+  { d: "ث", base: "ث", form: "iso", cat: "pink", multi: true },
+  { d: "حـ", base: "ح", form: "init", cat: "pink", multi: true },
+  { d: "ح", base: "ح", form: "iso", cat: "pink", multi: true },
+  { d: "ضـ", base: "ض", form: "init", cat: "pink", multi: true },
+  { d: "ض", base: "ض", form: "iso", cat: "pink", multi: true },
+  { d: "ط", base: "ط", form: "iso", cat: "yellow" },
+  { d: "غـ", base: "غ", form: "init", cat: "pink", multi: true },
+  { d: "ـغـ", base: "غ", form: "med", cat: "pink", multi: true },
+  { d: "ـغ", base: "غ", form: "fin", cat: "pink", multi: true },
+  { d: "غ", base: "غ", form: "iso", cat: "pink", multi: true },
+  { d: "ظ", base: "ظ", form: "iso", cat: "yellow" },
+];
+
+let wordBank = [
+  "بابا","مادر","پدر","آزاده","امین","مادربزرگ","پدربزرگ","معلم","مدیر","دانش آموز",
+  "دوست","کودک","مردم","ایران","ایرانی","کشور","میهن","مدرسه","کلاس","نیمکت",
+  "میز","مداد","دفتر","کتاب","پرچم","قرآن","مسجد","خانه","اتاق","پنجره",
+  "پرده","درخت","نرده","استخر","حیاط","بازار","دکان","فروشگاه","نانوایی","قنادی",
+  "کفاشی","نجاری","پارچه","چادر","لباس","کفش","کیف","تخت","تخت خواب","سبد",
+  "قندان","قوری","قاشق","چاقو","بشقاب","ظرف","لیوان","آینه","جانماز","سجاده",
+  "اذان","نماز","وضو","دست","چشم","گوش","انگشت","سر","مو","بدن",
+  "پا","صورت","دهان","نوک","پر","بال","لانه","کندو","گل","سبزه",
+  "شاخه","برگ","دانه","ریشه","جنگل","باغ","باغچه","مزرعه","چشمه","رودخانه",
+  "دریا","کوه","کوهستان","دشت","شالیزار","آسمان","خورشید","ماه","ستاره","ابر",
+  "باران","باد","برف","سرما","بهار","تابستان","پاییز","زمستان","نوروز","عید",
+  "جشن","آب","آبی","سفید","سبز","زرد","قرمز","سرمه ای","آلو","زردآلو",
+  "انگور","هلو","توت","سیب","انار","نارنج","سیر","سنجد","سمنو","سرکه",
+  "سبزی","گندم","جو","نان","نانوا","شیرینی","ماهی","خرما","بادام","برنج",
+  "غذا","چای","آدامس","آدم برفی","بادبادک","توپ","تاب","سوت","قایق","هواپیما",
+  "وسایل","بازی","ورزش","دونده","سوارکار","ورزشکار","داور","تیرانداز","سرباز","وزنه بردار",
+  "خرگوش","ملخ","حلزون","خرس","گرگ","شیر","گوزن","شتر","گاو","گوسفند",
+  "اسب","اردک","کبوتر","گنجشک","لک لک","زنبور","بلبل","جوجه","خروس","مرغابی",
+  "پرستو","پروانه","موش","روباه","لاک پشت","جوجه تیغی","کوسه","نهنگ","قارچ","گل ها",
+  "ژاله","منیژه","علی","معصومه","رضا","آذر","خواهر","برادر","مهمان","همسایه",
+  "پیامبر","امام","شهید","کشاورز","پاکبان","پرستار","دکتر","شاعر","داستان","شعر",
+  "ترانه","قصه","نقاشی","رنگ","صدا","موج","سفر","مسافرت","جاده","خیابان",
+  "راه","میدان","وطن","شهر","روستا","خرید","فروش","هدیه","تشکر","سلام",
+  "مهربانی","پاکیزگی","نظافت","کمک","دوستی","خوشحالی","شادمانی","خنده","خواب","خوابیدن",
+  "خواندن","نوشتن","دیدن","شنیدن","گفتن","رفتن","آمدن","نشستن","ایستادن","دویدن",
+  "خوردن","آشامیدن","شناکردن","کاشتن","آب دادن","باریدن","تابیدن","شکار","حرکت","زندگی",
+  "آفرینش","خدا","آفریننده","نور","روشنایی","تاریکی","شب","روز","صبح","ظهر",
+  "عصر","امروز","فردا","دیروز","سال","هفته","روزگار","زمان","آرام","آرام آرام",
+  "زیبا","قشنگ","بزرگ","کوچک","نرم","سخت","گرم","سرد","پاک","تمیز",
+  "خندان","شاد","مهربان","شیرین","خوش مزه","زردرنگ","سرخ","بلند","کوتاه","دور",
+  "نزدیک","زود","دیر","خوب","بد","راست","درست","آباد","بیدار","خسته",
+  "تازه","دلپذیر","شاداب","خوشبو","پرنور","پرنده","پرندگان","جانور","حیوان","حیوانات",
+  "جنگل ها","کوه ها","دریاها","درختان","ابرها","ستاره ها","ماهی ها","بچه ها","دوستان","مردان",
+  "زنان","کودکان","ایرانیان","خانواده","مادران","پدران","خواهران","برادران","کتاب ها","داستان ها",
+  "شعرها","فصل","فصل ها","فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر",
+  "آبان","دی","بهمن","اسفند","هفت سین","سکه","صندلی","تخته","گچ","تخته سیاه",
+  "زنگ","آشپزخانه","حمام","فرش","پتو","بالش","کلید","قفل","جعبه","سطل",
+  "جارو","حوله","صابون","مسواک","شانه","گلدان","چراغ","لامپ","پنکه","بخاری",
+  "یخچال","اجاق","سینک","آسانسور","پله","پشت بام","کوچه","چراغ راه","ماشین","اتوبوس",
+  "قطار","کشتی","دوچرخه","موتور","گربه","سگ","مرغ","غاز","بز","گوساله",
+  "الاغ","فیل","زرافه","میمون","پلنگ","یوزپلنگ","کرگدن","کرکس","عقاب","طوطی",
+  "زاغ","قو","مورچه","سوسک","عنکبوت","مار","خرچنگ","قورباغه","پنیر","کره",
+  "عسل","مربا","شکر","نمک","فلفل","زردچوبه","دارچین","کیک","بیسکویت","شکلات",
+  "بستنی","آب میوه","شربت","آب نبات","پسته","فندق","گردو","کشمش","انجیر","زیتون",
+  "خیار","گوجه","سیب زمینی","پیاز","هویج","کدو","بادمجان","کلم","اسفناج","شنبلیله",
+  "جعفری","ریحان","نعنا","بیشه","مرغزار","سبزه زار","گل زار","بوستان","پارک","دریاچه",
+  "برکه","آبشار","تپه","قله","بیابان","کویر","جزیره","ساحل","صخره","سنگ",
+  "خاک","شن","ماسه","بودن","شدن","داشتن","دادن","گرفتن","بردن","آوردن",
+  "زدن","نوشیدن","پوشیدن","شستن","ساختن","بستن","بازکردن","شکستن","دوختن","بافتن",
+  "پختن","کندن","رشد کردن","بازی کردن","پریدن","خندیدن","گریستن","بیدار شدن"
+];
+wordBank = [...new Set(wordBank)];
+const savedWords = JSON.parse(localStorage.getItem('customWords') || '[]');
+savedWords.forEach(w => { if (!wordBank.includes(w)) wordBank.push(w); });
+
+/* ================= وضعیت برنامه ================= */
+let activePanel = null; 
+let stateRight = { selected: [] };
+let stateLeft = { selected: [] };
+let currentZoom = 100;
+let editingPanel = null; // برای حالت ویرایش
+let editingIndex = -1;   // ایندکس حرفی که ویرایش می‌شود
+
+/* ================= افکت صدا ================= */
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+function playTone(freq, duration, type, vol) {
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol || 0.1, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+  } catch(e) {}
+}
+function playClickSound() { playTone(800, 0.08, 'sine', 0.08); }
+function playSuccessSound() {
+  playTone(523, 0.15, 'sine', 0.12);
+  setTimeout(() => playTone(659, 0.15, 'sine', 0.12), 150);
+  setTimeout(() => playTone(784, 0.3, 'sine', 0.12), 300);
+}
+function playFailSound() {
+  playTone(300, 0.2, 'sine', 0.08);
+  setTimeout(() => playTone(250, 0.3, 'sine', 0.08), 200);
+}
+
+/* ================= رندر جدول الفبا ================= */
+const grid = document.getElementById("alphabetGrid");
+alphabet.forEach(item => {
+  const cell = document.createElement("div");
+  cell.className = "alpha-cell cat-" + (item.cat || "blue");
+  if (item.multi) cell.classList.add("multi-form");
+  if (item.harakat) cell.classList.add("harakat-cell");
+  cell.textContent = item.d;
+  cell.title = item.label || "";
+  
+  cell.addEventListener("click", () => {
+    // اگر در حالت ویرایش هستیم
+    if (editingPanel !== null && editingIndex !== -1) {
+      const state = editingPanel === 'right' ? stateRight : stateLeft;
+      if (item.isHarakat) {
+        // اعمال اعراب در حالت ویرایش
+        const target = state.selected[editingIndex];
+        if (item.type === "tashdid") target.tashdid = !target.tashdid;
+        else {
+          if (target.harakat === item.type) target.harakat = null;
+          else target.harakat = item.type;
+        }
+      } else {
+        // جایگزینی حرف
+        state.selected[editingIndex] = {
+          base: item.base,
+          form: item.form,
+          harakat: item.harakat || null,
+          display: item.d,
+          tashdid: false,
+          isSpace: false
+        };
+        editingPanel = null;
+        editingIndex = -1;
+      }
+      renderPanel(editingPanel === null ? (editingPanel || 'right') : editingPanel); // رندر بخش مربوطه
+      // برای رندر صحیح، بخش را تشخیص می‌دهیم
+      renderPanel('right');
+      renderPanel('left');
+      cell.classList.add("flash-green");
+      setTimeout(() => cell.classList.remove("flash-green"), 1000);
+      return;
+    }
+
+    if (!activePanel) {
+      showPopup("ابتدا یکی از بخش‌های راست یا چپ را با دکمه «شروع» فعال کنید.", [{text: "متوجه شدم", class: "no", action: () => {}}]);
+      return;
+    }
+    if (item.isHarakat) {
+      applyHarakat(activePanel, item.type);
+    } else {
+      addLetter(activePanel, item);
+    }
+    cell.classList.add("flash-green");
+    setTimeout(() => cell.classList.remove("flash-green"), 1000);
+  });
+  grid.appendChild(cell);
+});
+
+// دکمه فاصله
+const spaceCell = document.createElement("div");
+spaceCell.className = "alpha-cell space-cell";
+spaceCell.textContent = "⎵ فاصله";
+spaceCell.addEventListener("click", () => {
+  if (!activePanel) {
+    showPopup("ابتدا یکی از بخش‌ها را فعال کنید.", [{text: "متوجه شدم", class: "no", action: () => {}}]);
+    return;
+  }
+  addSpace(activePanel);
+  spaceCell.classList.add("flash-green");
+  setTimeout(() => spaceCell.classList.remove("flash-green"), 1000);
+});
+grid.appendChild(spaceCell);
+
+// دکمه حذف (Backspace)
+const backspaceCell = document.createElement("div");
+backspaceCell.className = "alpha-cell backspace-cell";
+backspaceCell.textContent = "⌫ حذف";
+backspaceCell.addEventListener("click", () => {
+  if (!activePanel) {
+    showPopup("ابتدا یکی از بخش‌ها را فعال کنید.", [{text: "متوجه شدم", class: "no", action: () => {}}]);
+    return;
+  }
+  const state = activePanel === 'right' ? stateRight : stateLeft;
+  if (state.selected.length > 0) {
+    state.selected.pop();
+    renderPanel(activePanel);
+    playClickSound();
+  }
+  backspaceCell.classList.add("flash-green");
+  setTimeout(() => backspaceCell.classList.remove("flash-green"), 1000);
+});
+grid.appendChild(backspaceCell);
+
+/* ================= کنترل شروع بخش‌ها ================= */
+function toggleStart(panel) {
+  if (activePanel === panel) {
+    activePanel = null;
+    document.getElementById('panelRight').classList.remove('active');
+    document.getElementById('panelLeft').classList.remove('active');
+    document.getElementById('startBtnRight').classList.remove('active');
+    document.getElementById('startBtnLeft').classList.remove('active');
+    document.getElementById('startBtnRight').textContent = "▶ شروع";
+    document.getElementById('startBtnLeft').textContent = "▶ شروع";
+  } else {
+    activePanel = panel;
+    editingPanel = null; // لغو حالت ویرایش
+    editingIndex = -1;
+    document.getElementById('panelRight').classList.toggle('active', panel === 'right');
+    document.getElementById('panelLeft').classList.toggle('active', panel === 'left');
+    document.getElementById('startBtnRight').classList.toggle('active', panel === 'right');
+    document.getElementById('startBtnLeft').classList.toggle('active', panel === 'left');
+    document.getElementById('startBtnRight').textContent = panel === 'right' ? "✏️ فعال" : "▶ شروع";
+    document.getElementById('startBtnLeft').textContent = panel === 'left' ? "✏️ فعال" : "▶ شروع";
+  }
+}
+
+/* ================= منطق حروف ================= */
+function addLetter(panel, letter) {
+  const state = panel === 'right' ? stateRight : stateLeft;
+  state.selected.push({
+    base: letter.base,
+    form: letter.form,
+    harakat: letter.harakat || null,
+    display: letter.d,
+    tashdid: false,
+    isSpace: false
+  });
+  renderPanel(panel);
+  playClickSound();
+}
+
+function addSpace(panel) {
+  const state = panel === 'right' ? stateRight : stateLeft;
+  state.selected.push({
+    base: " ",
+    form: "space",
+    harakat: null,
+    display: " ",
+    isSpace: true
+  });
+  renderPanel(panel);
+  playClickSound();
+}
+
+function applyHarakat(panel, type) {
+  const state = panel === 'right' ? stateRight : stateLeft;
+  if (state.selected.length === 0) return;
+  const last = state.selected[state.selected.length - 1];
+  if (last.isSpace) return;
+  
+  if (type === "tashdid") {
+    last.tashdid = !last.tashdid;
+  } else {
+    if (last.harakat === type) {
+      last.harakat = null;
+    } else {
+      last.harakat = type;
+    }
+  }
+  renderPanel(panel);
+  playClickSound();
+}
+
+function removeLetter(panel, index) {
+  const state = panel === 'right' ? stateRight : stateLeft;
+  state.selected.splice(index, 1);
+  renderPanel(panel);
+}
+
+function clearPanel(panel) {
+  const state = panel === 'right' ? stateRight : stateLeft;
+  state.selected = [];
+  renderPanel(panel);
+}
+
+function confirmClearAll() {
+  showPopup("آیا می‌خواهید همه حروف هر دو بخش پاک شوند؟", [
+    {text: "بله", class: "yes", action: () => { clearPanel('right'); clearPanel('left'); }},
+    {text: "انصراف", class: "no", action: () => {}}
+  ]);
+}
+
+/* ================= رندر کادرها ================= */
+function renderPanel(panel) {
+  const state = panel === 'right' ? stateRight : stateLeft;
+  const topBox = document.getElementById(panel === 'right' ? 'topBoxRight' : 'topBoxLeft');
+  const outputWord = document.getElementById(panel === 'right' ? 'outputWordRight' : 'outputWordLeft');
+  
+  // --- کادر بالا ---
+  topBox.innerHTML = '';
+  state.selected.forEach((item, idx) => {
+    if (item.isSpace) {
+      const spaceDiv = document.createElement("div");
+      spaceDiv.className = "space-tile";
+      spaceDiv.title = "فاصله (کلیک برای حذف)";
+      spaceDiv.addEventListener("click", () => {
+        removeLetter(panel, idx);
+      });
+      topBox.appendChild(spaceDiv);
+    } else {
+      const tile = document.createElement("div");
+      tile.className = "letter-tile";
+      tile.textContent = item.display;
+      
+      if (item.harakat) {
+        const h = document.createElement("span");
+        h.className = "harakat " + item.harakat;
+        h.textContent = item.harakat === "fatha" ? "َ" : item.harakat === "kasra" ? "ِ" : "ُ";
+        tile.appendChild(h);
+      }
+      if (item.tashdid) {
+        const t = document.createElement("span");
+        t.className = "harakat tashdid";
+        t.textContent = "ّ";
+        tile.appendChild(t);
+      }
+      
+      tile.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showPopup("با این حرف چه می‌خواهید بکنید؟", [
+          {text: "✏️ ویرایش", class: "edit", action: () => { 
+              editingPanel = panel; 
+              editingIndex = idx; 
+              playClickSound();
+              // پیام برای راهنمایی
+              showPopup("حالا روی حرف جدید در جدول الفبا کلیک کنید.", [{text: "متوجه شدم", class: "no", action: () => {}}]);
+            } 
+          },
+          {text: "🗑️ حذف", class: "yes", action: () => { removeLetter(panel, idx); }},
+          {text: "انصراف", class: "no", action: () => {}}
+        ]);
+      });
+      
+      topBox.appendChild(tile);
+    }
+  });
+
+  // --- کادر پایین ---
+  if (state.selected.length === 0) {
+    outputWord.textContent = "—";
+    return;
+  }
+  
+  if (panel === 'right') {
+    outputWord.textContent = buildWord(state.selected);
+  } else {
+    renderSentence(state.selected, outputWord);
+  }
+}
+
+/* ================= منطق اتصال کلمه ================= */
+const nonJoining = new Set(["ا", "د", "ذ", "ر", "ز", "ژ", "و", "آ"]);
+const forms = {
+  "ب": { init: "بـ", med: "ـبـ", fin: "ـب", iso: "ب" },
+  "پ": { init: "پـ", med: "ـپـ", fin: "ـپ", iso: "پ" },
+  "ت": { init: "تـ", med: "ـتـ", fin: "ـت", iso: "ت" },
+  "ث": { init: "ثـ", med: "ـثـ", fin: "ـث", iso: "ث" },
+  "ج": { init: "جـ", med: "ـجـ", fin: "ـج", iso: "ج" },
+  "چ": { init: "چـ", med: "ـچـ", fin: "ـچ", iso: "چ" },
+  "ح": { init: "حـ", med: "ـحـ", fin: "ـح", iso: "ح" },
+  "خ": { init: "خـ", med: "ـخـ", fin: "ـخ", iso: "خ" },
+  "د": { init: "د", med: "ـد", fin: "ـد", iso: "د" },
+  "ذ": { init: "ذ", med: "ـذ", fin: "ـذ", iso: "ذ" },
+  "ر": { init: "ر", med: "ـر", fin: "ـر", iso: "ر" },
+  "ز": { init: "ز", med: "ـز", fin: "ـز", iso: "ز" },
+  "ژ": { init: "ژ", med: "ـژ", fin: "ـژ", iso: "ژ" },
+  "س": { init: "سـ", med: "ـسـ", fin: "ـس", iso: "س" },
+  "ش": { init: "شـ", med: "ـشـ", fin: "ـش", iso: "ش" },
+  "ص": { init: "صـ", med: "ـصـ", fin: "ـص", iso: "ص" },
+  "ض": { init: "ضـ", med: "ـضـ", fin: "ـض", iso: "ض" },
+  "ط": { init: "طـ", med: "ـطـ", fin: "ـط", iso: "ط" },
+  "ظ": { init: "ظـ", med: "ـظـ", fin: "ـظ", iso: "ظ" },
+  "ع": { init: "عـ", med: "ـعـ", fin: "ـع", iso: "ع" },
+  "غ": { init: "غـ", med: "ـغـ", fin: "ـغ", iso: "غ" },
+  "ف": { init: "فـ", med: "ـفـ", fin: "ـف", iso: "ف" },
+  "ق": { init: "قـ", med: "ـقـ", fin: "ـق", iso: "ق" },
+  "ک": { init: "کـ", med: "ـکـ", fin: "ـک", iso: "ک" },
+  "گ": { init: "گـ", med: "ـگـ", fin: "ـگ", iso: "گ" },
+  "ل": { init: "لـ", med: "ـلـ", fin: "ـل", iso: "ل" },
+  "م": { init: "مـ", med: "ـمـ", fin: "ـم", iso: "م" },
+  "ن": { init: "نـ", med: "ـنـ", fin: "ـن", iso: "ن" },
+  "و": { init: "و", med: "ـو", fin: "ـو", iso: "و" },
+  "ه": { init: "هـ", med: "ـهـ", fin: "ـه", iso: "ه" },
+  "ی": { init: "یـ", med: "ـیـ", fin: "ـی", iso: "ی" },
+  "ا": { init: "ا", med: "ـا", fin: "ـا", iso: "ا" },
+  "آ": { init: "آ", med: "ـآ", fin: "ـآ", iso: "آ" },
+  "او": { init: "او", med: "ـاو", fin: "ـاو", iso: "او" },
+  "ای": { init: "ای", med: "ـای", fin: "ـای", iso: "ای" },
+  "خوا": { init: "خوا", med: "ـخوا", fin: "ـخوا", iso: "خوا" },
+};
+
+function buildWord(items) {
+  let result = "";
+  let filtered = items.filter((it, i) => {
+    if (it.isSpace) return (i > 0 && i < items.length - 1);
+    return true;
+  });
+  
+  for (let i = 0; i < filtered.length; i++) {
+    const item = filtered[i];
+    if (item.isSpace) {
+      result += " ";
+      continue;
+    }
+    const base = item.base;
+    const prev = i > 0 ? filtered[i - 1] : null;
+    const next = i < filtered.length - 1 ? filtered[i + 1] : null;
+
+    const prevJoins = prev && !prev.isSpace && !nonJoining.has(prev.base);
+    const nextJoins = next && !next.isSpace && !nonJoining.has(base);
+
+    const f = forms[base] || { init: base, med: base, fin: base, iso: base };
+    let char;
+    if (prevJoins && nextJoins) char = f.med;
+    else if (prevJoins && !nextJoins) char = f.fin;
+    else if (!prevJoins && nextJoins) char = f.init;
+    else char = f.iso;
+
+    if (item.harakat === "fatha") char += "\u064E";
+    if (item.harakat === "kasra") char += "\u0650";
+    if (item.harakat === "damma") char += "\u064F";
+    if (item.tashdid) char += "\u0651";
+
+    result += char;
+  }
+  return result;
+}
+
+/* ================= رندر جمله ================= */
+function renderSentence(items, container) {
+  container.innerHTML = '';
+  let currentWord = [];
+  
+  items.forEach((item, idx) => {
+    if (item.isSpace) {
+      if (currentWord.length > 0) {
+        const span = document.createElement("span");
+        span.className = "word";
+        span.textContent = buildWord(currentWord);
+        container.appendChild(span);
+        currentWord = [];
+      }
+      container.appendChild(document.createTextNode(" "));
+    } else {
+      currentWord.push(item);
+    }
+  });
+  
+  if (currentWord.length > 0) {
+    const span = document.createElement("span");
+    span.className = "word";
+    span.textContent = buildWord(currentWord);
+    container.appendChild(span);
+  }
+}
+
+/* ================= بررسی کلمه و جمله ================= */
+function removeHarakat(str) {
+  return str.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+}
+
+function checkWordRight() {
+  const output = document.getElementById('outputWordRight');
+  const word = removeHarakat(output.textContent.trim());
+  if (word === "" || word === "—") return;
+  
+  const found = wordBank.some(w => removeHarakat(w) === word);
+  
+  if (found) {
+    showConfetti();
+    playSuccessSound();
+    output.parentElement.style.background = '#bbf7d0';
+    setTimeout(() => { output.parentElement.style.background = '#fffbeb'; }, 3000);
+    showPopup("🎉 آفرین! کلمه درست است! 🎉", [{text: "عالی!", class: "yes", action: () => {}}]);
+  } else {
+    playFailSound();
+    showPopup("😕 این کلمه در بانک کلمات نیست. دوباره تلاش کن!", [{text: "باشه", class: "no", action: () => {}}]);
+  }
+}
+
+function checkSentenceLeft() {
+  const output = document.getElementById('outputWordLeft');
+  const spans = output.querySelectorAll('span.word');
+  if (spans.length === 0) return;
+  
+  let allCorrect = true;
+  
+  spans.forEach(span => {
+    const word = removeHarakat(span.textContent.trim());
+    const found = wordBank.some(w => removeHarakat(w) === word);
+    if (found) {
+      span.classList.add('green');
+      span.classList.remove('red');
+    } else {
+      span.classList.add('red');
+      span.classList.remove('green');
+      allCorrect = false;
+    }
+  });
+  
+  if (allCorrect) {
+    playSuccessSound();
+    showConfetti();
+    output.parentElement.style.background = '#bbf7d0';
+    setTimeout(() => { output.parentElement.style.background = '#fffbeb'; }, 3000);
+  } else {
+    playFailSound();
+  }
+}
+
+/* ================= کانفتی ================= */
+function showConfetti() {
+  const container = document.getElementById("confettiContainer");
+  // لیست ایموجی‌های قلب و رنگ‌هایشان (اگر بخواهید قلب رنگی)
+  const hearts = ['❤️', '💖', '💗', '💓', '💕', '💝', '🌸', '✨'];
+  
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti-piece";
+    piece.style.left = Math.random() * 100 + "%";
+    piece.style.animationDuration = (Math.random() * 1.5 + 1.5) + "s";
+    piece.style.animationDelay = (Math.random() * 0.5) + "s";
+    
+    // انتخاب یک قلب تصادفی
+    piece.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    
+    // اندازه تصادفی
+    piece.style.fontSize = (Math.random() * 15 + 15) + "px";
+    
+    // حذف پس‌زمینه و حاشیه برای اینکه فقط قلب دیده شود
+    piece.style.background = "transparent";
+    piece.style.width = "auto";
+    piece.style.height = "auto";
+    piece.style.borderRadius = "0";
+    
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), 3500);
+  }
+}
+
+/* ================= بزرگنمایی ================= */
+function changeZoom(delta) {
+  currentZoom = Math.max(70, Math.min(150, currentZoom + delta));
+  document.getElementById('zoomDisplay').textContent = currentZoom + '%';
+  
+  const scale = currentZoom / 100;
+  document.querySelectorAll('.alpha-cell').forEach(c => {
+    c.style.fontSize = (28 * scale) + 'px';
+    c.style.minHeight = (54 * scale) + 'px';
+  });
+  document.querySelectorAll('.letter-tile').forEach(c => {
+    c.style.fontSize = (34 * scale) + 'px';
+  });
+  document.querySelectorAll('.output-word').forEach(c => {
+    c.style.fontSize = (44 * scale) + 'px';
+  });
+}
+
+/* ================= منوی کناری ================= */
+let isUnlocked = false;
+
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  if (!isUnlocked) {
+    sidebar.classList.toggle("open");
+    if (sidebar.classList.contains("open")) {
+      document.getElementById("passwordInput").focus();
+    }
+  } else {
+    sidebar.classList.toggle("open");
+  }
+}
+
+function checkPassword() {
+  const pass = document.getElementById("passwordInput").value;
+  if (pass === "1372") {
+    isUnlocked = true;
+    document.getElementById("passwordArea").style.display = "none";
+    document.getElementById("sidebarContent").classList.add("unlocked");
+    document.getElementById("passwordInput").value = "";
+    renderWordList();
+    playSuccessSound();
+  } else {
+    showPopup("❌ رمز عبور اشتباه است!", [{text: "باشه", class: "no", action: () => {}}]);
+    document.getElementById("passwordInput").value = "";
+    playFailSound();
+  }
+}
+
+function lockSidebar() {
+  isUnlocked = false;
+  document.getElementById("passwordArea").style.display = "flex";
+  document.getElementById("sidebarContent").classList.remove("unlocked");
+  document.getElementById("sidebar").classList.remove("open");
+}
+
+function renderWordList(filter = "") {
+  const list = document.getElementById("wordList");
+  list.innerHTML = "";
+  
+  let filtered = wordBank;
+  if (filter) {
+    filtered = wordBank.filter(w => w.includes(filter));
+  }
+  
+  if (filtered.length === 0) {
+    const item = document.createElement("div");
+    item.className = "word-item";
+    item.style.justifyContent = "center";
+    item.textContent = "کلمه یافت نشد";
+    item.style.color = "#ef4444";
+    list.appendChild(item);
+    return;
+  }
+  
+  filtered.slice(0, 100).forEach(w => {
+    const item = document.createElement("div");
+    item.className = "word-item";
+    item.innerHTML = `
+      <span class="word-text">${w}</span>
+      <div class="word-actions">
+        <button class="edit-btn" onclick="editWord('${w}')">✏️</button>
+        <button onclick="deleteWordConfirm('${w}')">✕</button>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+  
+  if (filtered.length > 100) {
+    const more = document.createElement("div");
+    more.className = "word-item";
+    more.style.justifyContent = "center";
+    more.textContent = `... و ${filtered.length - 100} کلمه دیگر`;
+    list.appendChild(more);
+  }
+}
+
+function searchWord() {
+  const query = document.getElementById("searchInput").value.trim();
+  const resultDiv = document.getElementById("searchResult");
+  if (query === "") {
+    resultDiv.textContent = "";
+    renderWordList();
+    return;
+  }
+  const found = wordBank.filter(w => w.includes(query));
+  if (found.length === 0) {
+    resultDiv.textContent = "کلمه یافت نشد";
+  } else {
+    resultDiv.textContent = "";
+  }
+  renderWordList(query);
+}
+
+function addNewWord() {
+  const input = document.getElementById("newWordInput");
+  const word = input.value.trim();
+  if (word && !wordBank.includes(word)) {
+    wordBank.push(word);
+    const custom = JSON.parse(localStorage.getItem('customWords') || '[]');
+    custom.push(word);
+    localStorage.setItem('customWords', JSON.stringify(custom));
+    input.value = "";
+    renderWordList();
+    playClickSound();
+  }
+}
+
+function deleteWordConfirm(word) {
+  showPopup(`آیا از حذف کلمه «${word}» مطمئن هستید؟`, [
+    {text: "بله، حذف شود", class: "yes", action: () => {
+      wordBank = wordBank.filter(w => w !== word);
+      const custom = JSON.parse(localStorage.getItem('customWords') || '[]');
+      const newCustom = custom.filter(w => w !== word);
+      localStorage.setItem('customWords', JSON.stringify(newCustom));
+      renderWordList();
+      playClickSound();
+    }},
+    {text: "انصراف", class: "no", action: () => {}}
+  ]);
+}
+
+function editWord(oldWord) {
+  const newWord = prompt("کلمه را ویرایش کنید:", oldWord);
+  if (newWord !== null && newWord.trim() !== "" && newWord !== oldWord) {
+    if (wordBank.includes(newWord.trim())) {
+      showPopup("این کلمه قبلاً وجود دارد.", [{text: "باشه", class: "no", action: () => {}}]);
+      return;
+    }
+    wordBank = wordBank.map(w => w === oldWord ? newWord.trim() : w);
+    let custom = JSON.parse(localStorage.getItem('customWords') || '[]');
+    if (custom.includes(oldWord)) {
+      custom = custom.map(w => w === oldWord ? newWord.trim() : w);
+    } else {
+      custom.push(newWord.trim());
+    }
+    localStorage.setItem('customWords', JSON.stringify(custom));
+    renderWordList();
+    playClickSound();
+  }
+}
+
+/* ================= پاپ‌آپ ================= */
+const popupOverlay = document.getElementById("popupOverlay");
+const popupMessage = document.getElementById("popupMessage");
+const popupBtns = document.getElementById("popupBtns");
+
+function showPopup(message, buttons) {
+  popupMessage.textContent = message;
+  popupBtns.innerHTML = "";
+  buttons.forEach(btn => {
+    const b = document.createElement("button");
+    b.className = "popup-btn " + (btn.class || "");
+    b.textContent = btn.text;
+    b.onclick = () => {
+      popupOverlay.classList.remove("active");
+      if (btn.action) btn.action();
+    };
+    popupBtns.appendChild(b);
+  });
+  popupOverlay.classList.add("active");
+}
+
+/* ================= راه‌اندازی اولیه ================= */
+renderPanel('right');
+renderPanel('left');
+</script>
+</body>
+</html>
